@@ -1,0 +1,111 @@
+,dtype,missing,missing_%,n_unique,role
+age,int64,0,0.0,29,used: numeric
+attacking_crossing,int64,0,0.0,88,used: numeric
+attacking_finishing,int64,0,0.0,94,used: numeric
+attacking_heading_accuracy,int64,0,0.0,89,used: numeric
+attacking_short_passing,int64,0,0.0,86,used: numeric
+attacking_volleys,int64,0,0.0,88,used: numeric
+body_type,str,0,0.0,10,used: categorical
+cam,str,0,0.0,252,dropped: position leakage
+cb,str,0,0.0,259,dropped: position leakage
+cdm,str,0,0.0,239,dropped: position leakage
+cf,str,0,0.0,132,dropped: position leakage
+club_contract_valid_until,float64,61,0.3,9,Q3 only
+club_flag_url,str,61,0.3,49,dropped: identifier
+club_jersey_number,float64,61,0.3,99,dropped: position leakage
+club_joined,str,1163,6.0,1845,dropped: identifier
+club_loaned_from,str,18137,94.3,334,dropped: sparse (>=85% missing)
+club_logo_url,str,61,0.3,701,dropped: identifier
+club_name,str,61,0.3,701,dropped: high cardinality
+club_position,str,61,0.3,29,dropped: position leakage
+club_team_id,float64,61,0.3,701,dropped: identifier
+cm,str,0,0.0,212,dropped: position leakage
+defending,float64,2132,11.1,77,used: numeric
+defending_marking_awareness,int64,0,0.0,89,used: numeric
+defending_sliding_tackle,int64,0,0.0,88,used: numeric
+defending_standing_tackle,int64,0,0.0,88,used: numeric
+dob,str,0,0.0,6312,dropped: identifier
+dribbling,float64,2132,11.1,68,used: numeric
+gk,str,0,0.0,115,dropped: position leakage
+goalkeeping_diving,int64,0,0.0,71,used: numeric
+goalkeeping_handling,int64,0,0.0,69,used: numeric
+goalkeeping_kicking,int64,0,0.0,79,used: numeric
+goalkeeping_positioning,int64,0,0.0,77,used: numeric
+goalkeeping_reflexes,int64,0,0.0,70,used: numeric
+goalkeeping_speed,float64,17107,88.9,51,dropped: sparse (>=85% missing)
+height_cm,int64,0,0.0,49,used: numeric
+international_reputation,int64,0,0.0,5,Q3 only
+lam,str,0,0.0,252,dropped: position leakage
+lb,str,0,0.0,193,dropped: position leakage
+lcb,str,0,0.0,259,dropped: position leakage
+lcm,str,0,0.0,212,dropped: position leakage
+ldm,str,0,0.0,239,dropped: position leakage
+league_level,float64,61,0.3,5,Q3 only
+league_name,str,61,0.3,55,Q3 only
+lf,str,0,0.0,132,dropped: position leakage
+lm,str,0,0.0,235,dropped: position leakage
+long_name,str,0,0.0,19219,dropped: identifier
+ls,str,0,0.0,228,dropped: position leakage
+lw,str,0,0.0,138,dropped: position leakage
+lwb,str,0,0.0,196,dropped: position leakage
+mentality_aggression,int64,0,0.0,86,used: numeric
+mentality_composure,int64,0,0.0,85,used: numeric
+mentality_interceptions,int64,0,0.0,89,used: numeric
+mentality_penalties,int64,0,0.0,87,used: numeric
+mentality_positioning,int64,0,0.0,95,used: numeric
+mentality_vision,int64,0,0.0,85,used: numeric
+movement_acceleration,int64,0,0.0,84,used: numeric
+movement_agility,int64,0,0.0,79,used: numeric
+movement_balance,int64,0,0.0,79,used: numeric
+movement_reactions,int64,0,0.0,67,used: numeric
+movement_sprint_speed,int64,0,0.0,83,used: numeric
+nation_flag_url,str,0,0.0,163,dropped: identifier
+nation_jersey_number,float64,18480,96.1,28,dropped: position leakage
+nation_logo_url,str,18480,96.1,33,dropped: identifier
+nation_position,str,18480,96.1,28,dropped: position leakage
+nation_team_id,float64,18480,96.1,33,dropped: sparse (>=85% missing)
+nationality_id,int64,0,0.0,163,dropped: identifier
+nationality_name,str,0,0.0,163,dropped: high cardinality
+overall,int64,0,0.0,47,Q3 only
+pace,float64,2132,11.1,70,used: numeric
+passing,float64,2132,11.1,67,used: numeric
+physic,float64,2132,11.1,61,used: numeric
+player_face_url,str,0,0.0,19239,dropped: identifier
+player_positions,str,0,0.0,674,dropped: position leakage
+player_tags,str,17798,92.5,71,dropped: sparse (>=85% missing)
+player_traits,str,9841,51.2,1051,dropped: behaviour tags
+player_url,str,0,0.0,19239,dropped: identifier
+potential,int64,0,0.0,46,Q3 only
+power_jumping,int64,0,0.0,71,used: numeric
+power_long_shots,int64,0,0.0,90,used: numeric
+power_shot_power,int64,0,0.0,76,used: numeric
+power_stamina,int64,0,0.0,86,used: numeric
+power_strength,int64,0,0.0,77,used: numeric
+preferred_foot,str,0,0.0,2,used: categorical
+ram,str,0,0.0,252,dropped: position leakage
+rb,str,0,0.0,193,dropped: position leakage
+rcb,str,0,0.0,259,dropped: position leakage
+rcm,str,0,0.0,212,dropped: position leakage
+rdm,str,0,0.0,239,dropped: position leakage
+real_face,str,0,0.0,2,Q3 only
+release_clause_eur,float64,1176,6.1,1235,dropped: value leakage (Q3)
+rf,str,0,0.0,132,dropped: position leakage
+rm,str,0,0.0,235,dropped: position leakage
+rs,str,0,0.0,228,dropped: position leakage
+rw,str,0,0.0,138,dropped: position leakage
+rwb,str,0,0.0,196,dropped: position leakage
+shooting,float64,2132,11.1,76,used: numeric
+short_name,str,0,0.0,18145,dropped: identifier
+skill_ball_control,int64,0,0.0,88,used: numeric
+skill_curve,int64,0,0.0,89,used: numeric
+skill_dribbling,int64,0,0.0,92,used: numeric
+skill_fk_accuracy,int64,0,0.0,90,used: numeric
+skill_long_passing,int64,0,0.0,85,used: numeric
+skill_moves,int64,0,0.0,5,used: numeric
+sofifa_id,int64,0,0.0,19239,dropped: identifier
+st,str,0,0.0,228,dropped: position leakage
+value_eur,float64,74,0.4,252,Q3 only
+wage_eur,float64,61,0.3,133,dropped: value leakage (Q3)
+weak_foot,int64,0,0.0,5,used: numeric
+weight_kg,int64,0,0.0,58,used: numeric
+work_rate,str,0,0.0,9,used: categorical

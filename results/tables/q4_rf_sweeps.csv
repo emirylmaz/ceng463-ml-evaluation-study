@@ -1,0 +1,14 @@
+parameter,value,train_macro_f1,val_macro_f1
+n_estimators,10,0.995,0.9
+n_estimators,50,0.9999,0.9117
+n_estimators,100,1.0,0.9129
+n_estimators,300,1.0,0.9141
+n_estimators,500,1.0,0.9136
+max_depth,5,0.8777,0.8784
+max_depth,10,0.9483,0.9087
+max_depth,20,1.0,0.9106
+max_depth,None,1.0,0.9129
+max_features,sqrt,1.0,0.9129
+max_features,0.3,1.0,0.9087
+max_features,0.6,1.0,0.9092
+max_features,1.0,1.0,0.9059

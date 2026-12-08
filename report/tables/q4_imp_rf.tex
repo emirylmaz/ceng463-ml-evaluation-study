@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Random Forest: top 10 features by built-in importance, with permutation importance on the validation set.}
+\label{tab:q4imprf}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+Feature & Built-in & Perm. mean & Perm. std & Built-in rank & Perm. rank \\
+\midrule
+defending\_sliding\_tackle & 0.1080 & 0.0503 & 0.0029 & 1 & 1 \\
+mentality\_vision & 0.0641 & 0.0272 & 0.0024 & 2 & 2 \\
+defending\_marking\_awareness & 0.0533 & 0.0076 & 0.0021 & 3 & 7 \\
+attacking\_finishing & 0.0517 & 0.0086 & 0.0023 & 4 & 5 \\
+attacking\_heading\_accuracy & 0.0490 & 0.0080 & 0.0019 & 5 & 6 \\
+defending\_standing\_tackle & 0.0448 & -0.0010 & 0.0008 & 6 & 46 \\
+shooting & 0.0400 & 0.0025 & 0.0014 & 7 & 8 \\
+skill\_long\_passing & 0.0380 & 0.0148 & 0.0021 & 8 & 4 \\
+goalkeeping\_positioning & 0.0360 & -0.0000 & 0.0007 & 9 & 24 \\
+mentality\_interceptions & 0.0334 & 0.0001 & 0.0004 & 10 & 22 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

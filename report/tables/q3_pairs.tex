@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Five most correlated numeric pairs: coefficients at the CV-selected alpha (log1p target, standardized features).}
+\label{tab:q3pairs}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrr}
+\toprule
+Feature 1 & Feature 2 & $r$ & Ridge 1 & Ridge 2 & Lasso 1 & Lasso 2 \\
+\midrule
+defending\_standing\_tackle & defending & 0.978 & -0.017 & 0.059 & -0.000 & 0.009 \\
+defending\_standing\_tackle & defending\_sliding\_tackle & 0.978 & -0.017 & -0.026 & -0.000 & -0.011 \\
+goalkeeping\_diving & goalkeeping\_reflexes & 0.974 & 0.001 & 0.018 & -0.000 & 0.000 \\
+movement\_sprint\_speed & pace & 0.972 & 0.006 & 0.003 & 0.000 & 0.010 \\
+skill\_dribbling & dribbling & 0.972 & -0.005 & -0.003 & -0.000 & -0.005 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,121 @@
+\section{Results and interpretation}
+
+\subsection{Classification algorithms (Q2a--c)}
+\input{tables/q2_selected}
+\input{tables/q2_val}
+\input{tables/q2_perclass}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{q2_tuning_curves.png}
+\caption{Q2 tuning curves (5-fold CV Macro-F1 $\pm$ std; dashed: training folds for $k$-NN).}\label{fig:q2tune}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{q2_confusion_matrices.png}
+\caption{Validation confusion matrices.}\label{fig:q2cm}
+\end{figure}
+
+In Figure~\ref{fig:q2tune}, changing \texttt{C} barely affects Logistic Regression. CV Macro-F1 is highest at $C=100$ (0.9083), and \texttt{class\_weight=balanced} is a bit lower at every \texttt{C}. For Gaussian NB, numeric-only features do much better at small \texttt{var\_smoothing} because 0/1 one-hot columns have very small variances, which makes Gaussian curves work poorly. At $10^{-3}$ both versions give almost the same score (within one CV std), and CV picks the one-hot version. For $k$-NN, $k=1$ memorizes the training data (train 1.0, CV 0.851). The CV score goes up until $k=41$ (0.8915) and drops a little at $k=81$ because the boundaries get too smooth.
+
+On the validation set (Tables~\ref{tab:q2val}--\ref{tab:q2pc}), Logistic Regression gets the best score on every metric (Macro-F1 0.9078, accuracy 0.8960, ROC-AUC 0.983), with $k$-NN right behind it. Gaussian NB is much weaker (Macro-F1 0.8249), likely partly because FIFA features are strongly correlated, which breaks its independence assumption. All three models get every goalkeeper right (Figure~\ref{fig:q2cm}). Almost all mistakes of Logistic Regression happen between MID and the other outfield positions.
+
+Macro-F1 is the most useful metric here. Large classes have too much effect on accuracy. The Dummy model always guesses MID and still gets 0.3656 accuracy, while its Macro-F1 is only 0.1339. ROC-AUC is around 0.98 for both top models, so it does not really tell them apart. Macro-F1 gives equal weight to all four positions, so mistakes on smaller classes like FWD stay visible.
+
+\subsection{Regression, regularization and generalization (Q3)}
+\paragraph{Audit (Q3a).} After removing the 74 players without a value, the frozen split gives 11{,}498 training and 3{,}840 validation players. The target is strongly right-skewed (skewness 7.62; 0.60 after $\log(1+x)$; Figure~\ref{fig:q3target}); 11.9\% of training values lie outside $1.5\times$IQR on the raw scale and 3.7\% on the log scale. The only missing feature values are the goalkeepers' summary ratings (median imputation, as in Q1). Several numeric predictors are almost collinear ($|r|$ up to 0.98, Table~\ref{tab:q3pairs}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{q3_target_distribution.png}
+\caption{Distribution of the market value (training set), raw and $\log(1+x)$.}\label{fig:q3target}
+\end{figure}
+
+\subsubsection*{Models (Q3b)}
+\input{tables/q3_models}
+
+\subsubsection*{Complexity (Q3c)}
+\input{tables/q3_poly}
+\begin{figure}[H]\centering
+\includegraphics[width=0.6\linewidth]{q3_polynomial_complexity.png}
+\caption{Training and 5-fold CV MAE vs.\ polynomial degree.}\label{fig:q3poly}
+\end{figure}
+
+In Table~\ref{tab:q3poly} and Figure~\ref{fig:q3poly}, degree 1 has very high training MAE (708{,}635 EUR) and CV MAE (708{,}962 EUR), while CV std is small (14{,}203 EUR). This is high bias (underfitting). Market value does not grow in a straight line with \texttt{overall}, \texttt{potential} and \texttt{age}, so a degree-1 model misses the real shape of the data. Degrees 2 and 3 lower CV MAE to around 560{,}000 EUR, but the model is still too simple.
+
+The best range is degrees 4 to 6. CV MAE drops to about 377{,}000--380{,}000 EUR (lowest at degree 5 with 377{,}035 EUR), training and CV errors stay close, and CV std is around 20{,}000 to 37{,}000 EUR. Here the model is flexible enough to follow the value curve without becoming unstable.
+
+At degrees 7 and 8, high variance (overfitting) shows up clearly. Training MAE drops to 312{,}165 EUR at degree 7, while CV MAE climbs to 411{,}971 EUR at degree 7 and 486{,}826 EUR at degree 8. CV std also jumps to 122{,}195 EUR at degree 7 and 163{,}686 EUR at degree 8, because high-degree polynomials fit training noise and give wild predictions on extreme players. Training MAE also rises slightly from degree 7 (312{,}165 EUR) to degree 8 (333{,}822 EUR). That can happen because OLS minimizes squared error on the log scale, while MAE is measured in euros after transforming predictions back.
+
+\subsubsection*{Regularization (Q3d)}
+\input{tables/q3_alpha}
+\input{tables/q3_sparsity}
+\input{tables/q3_pairs}
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{q3_alpha_cv.png}\\
+\includegraphics[width=0.9\linewidth]{q3_coefficient_paths.png}
+\caption{Top: CV MAE vs.\ $\alpha$. Bottom: coefficient paths (log1p target, standardised features).}\label{fig:q3alpha}
+\end{figure}
+
+Switching from the raw target to \texttt{log1p} cuts linear CV MAE from about 2.05--2.25 million EUR down to about 0.58 million EUR (Table~\ref{tab:q3alpha}). On \texttt{log1p}, CV picks $\alpha = 10$ for Ridge (580{,}091 EUR) and $\alpha = 0.0003$ for Lasso (579{,}385 EUR). Both are almost the same as plain OLS (581{,}076 EUR), so regularization barely lowers the error here.
+
+Ridge and Lasso still treat coefficients very differently (Table~\ref{tab:q3sparse} and Figure~\ref{fig:q3alpha}). Ridge shrinks all coefficients smoothly toward zero, but keeps all 132 non-zero at every $\alpha$. Lasso sets coefficients to exact zero, keeping 81 of 132 at the chosen $\alpha$ (0.0003) and dropping to 0 by $\alpha = 3.16$. In the five most correlated pairs (Table~\ref{tab:q3pairs}, $r = 0.97$--$0.98$), Ridge keeps both features and even gives opposite signs to \texttt{defending\_standing\_tackle} ($-0.017$) and \texttt{defending} ($+0.059$), so single coefficients are hard to trust. Lasso sets one feature to zero in four of the five pairs (and both in the goalkeeper pair), though which one it keeps can change easily when features are almost identical.
+
+\subsection{Decision trees, bagging and boosting (Q4)}
+\input{tables/q4_comp}
+
+\subsubsection*{Single tree (Q4b)}
+\input{tables/q4_crit}
+\input{tables/q4_dtgrid}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{q4_dt_complexity.png}
+\caption{Decision tree: CV Macro-F1 vs.\ depth and leaf size.}\label{fig:q4dt}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{q4_small_tree.png}
+\caption{A depth-3 tree (validation Macro-F1 0.8115). Class order in each node: DEF, FWD, GK, MID.}\label{fig:q4tree}
+\end{figure}
+
+Both Gini and entropy measure how mixed a node is, and they usually build similar trees. In Table~\ref{tab:q4crit}, Gini is slightly better at every depth (for example, 0.8525 vs.\ 0.8433 at depth 5, and 0.8754 vs.\ 0.8720 at depth 12 or more). CV picks Gini with \texttt{max\_depth = 12}, \texttt{min\_samples\_leaf = 20}, and \texttt{ccp\_alpha = 0.001} (CV Macro-F1 0.8754, Table~\ref{tab:q4dt}). Depths 12, 20 and None give the exact same score because \texttt{ccp\_alpha = 0.001} already keeps the tree shallower than 12.
+
+The depth-3 tree in Figure~\ref{fig:q4tree} first splits players on \texttt{defending\_sliding\_tackle} $\le 48.5$ (low vs.\ high tackling). Four paths show how it separates positions:
+\begin{itemize}\sloppy
+  \item \texttt{defending\_sliding\_tackle} $\le 48.5$ and \texttt{goalkeeping\_handling} $> 35.0$ gives a 100\% pure GK leaf (11.1\% of players), because goalkeepers have low tackling and high handling.
+  \item \texttt{defending\_sliding\_tackle} $\le 48.5$, \texttt{goalkeeping\_handling} $\le 35.0$, and \texttt{attacking\_heading\_accuracy} $> 55.5$ gives 81\% FWD and 19\% MID (15.2\% of players). These are forwards who rarely tackle and are good at heading.
+  \item \texttt{defending\_sliding\_tackle} $> 48.5$ and \texttt{mentality\_vision} $\le 45.5$ gives 97\% DEF (15.9\% of players). These are classic defenders with strong tackling and low vision.
+  \item \texttt{defending\_sliding\_tackle} $> 60.5$ and \texttt{mentality\_vision} $> 56.5$ ends in a mixed leaf (55\% MID, 44.5\% DEF). This is where defensive midfielders and attacking fullbacks overlap.
+\end{itemize}
+
+\subsubsection*{Random Forest (Q4c)}
+\input{tables/q4_rf}
+\input{tables/q4_agree}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{q4_rf_sweeps.png}
+\caption{Random Forest: training and validation Macro-F1 for each parameter.}\label{fig:q4rf}
+\end{figure}
+
+In Table~\ref{tab:q4rf} and Figure~\ref{fig:q4rf}, training Macro-F1 is 1.0 for almost every setting, except \texttt{max\_depth = 5} (0.878, underfitting) and \texttt{max\_depth = 10} (0.948). Deep trees memorize the training rows, yet validation Macro-F1 stays high around 0.913. Each tree trains on a bootstrap sample (bagging), so voting across many trees cancels out single-tree errors and lowers variance. Validation score rises from 0.900 at 10 trees to 0.914 at 300 trees, then stops improving at 500 trees without overfitting.
+
+With many trees, forest variance mainly depends on how similar the trees are. Checking only a random subset of features (\texttt{max\_features}) at each split makes the trees less correlated. In Table~\ref{tab:q4agree}, moving \texttt{max\_features} from \texttt{sqrt} to \texttt{1.0} makes single trees stronger (0.834 to 0.848), but tree agreement also rises (0.769 to 0.806) because trees keep picking the same top features. Since the trees become more alike, voting helps less, and the forest score drops from 0.913 (\texttt{sqrt}) to 0.906 (\texttt{1.0}). The 300-tree CV grid picked \texttt{max\_features = 0.3}, \texttt{max\_depth = None}, and \texttt{min\_samples\_leaf = 1} (CV Macro-F1 0.9076), slightly different from the validation sweep; all \texttt{max\_features} settings are within 0.007 of each other.
+
+\subsubsection*{Boosting (Q4d)}
+\input{tables/q4_boost}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{q4_boosting_cv.png}\\
+\includegraphics[width=\linewidth]{q4_boosting_staged.png}
+\caption{Top: CV Macro-F1 vs.\ number of estimators. Bottom: training and validation Macro-F1 of the selected models after each added estimator.}\label{fig:q4boost}
+\end{figure}
+
+Bagging and boosting work in opposite ways, and Figure~\ref{fig:q4boost} shows this clearly. Random Forest trains deep trees independently to lower variance, so adding more trees simply stops helping instead of overfitting. Boosting adds shallow trees one by one, and each new tree focuses on the mistakes of the earlier ones (AdaBoost gives more weight to wrong players, while Gradient Boosting fits the remaining error). Because boosting lowers bias step by step, too many trees or a high learning rate can cause overfitting.
+
+The top panel shows that \texttt{learning\_rate} and \texttt{n\_estimators} depend on each other. A small learning rate learns slowly (AdaBoost at \texttt{lr = 0.1}: 0.41 at 25 stumps), while a large one peaks early and then declines (Gradient Boosting at \texttt{lr = 0.3}: 0.906 at 100 trees, 0.902 at 400). The selected settings are AdaBoost \texttt{lr = 0.5} with 200 stumps and Gradient Boosting \texttt{lr = 0.1} with 200 trees (Table~\ref{tab:q4boost}). AdaBoost reaches only 0.846 on validation, likely because one-split stumps are too simple for four classes. In the bottom panel, the selected Gradient Boosting model climbs slowly to 0.951 on training and levels off at 0.912 on validation, instead of jumping straight to a 1.0 training score like Random Forest.
+
+\subsubsection*{Comparison and feature importance (Q4e)}
+\input{tables/q4_imp_rf}
+\input{tables/q4_imp_gb}
+\input{tables/q4_corrimp}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{q4_feature_importance.png}
+\caption{Built-in vs.\ permutation importance (each scaled to its maximum).}\label{fig:q4imp}
+\end{figure}
+
+In Table~\ref{tab:q4comp}, Gradient Boosting gets the best validation score (Macro-F1 0.9118, accuracy 0.9010). Random Forest (0.9099) and Logistic Regression (0.9078) are very close, while Decision Tree (0.8774) and AdaBoost (0.8456) are clearly lower. The big difference among the top three is speed. Gradient Boosting is only 0.004 Macro-F1 ahead of Logistic Regression, but it needs 38.6 s to train, about 80 times slower than Logistic Regression (0.48 s). Logistic Regression and Decision Tree are also the fastest at predicting (0.009 s), while Random Forest (0.117 s) and AdaBoost (0.131 s) are the slowest.
+
+Tables~\ref{tab:q4imprf}--\ref{tab:q4corrimp} and Figure~\ref{fig:q4imp} compare built-in importance (from training splits) with permutation importance (how much validation Macro-F1 drops when a column is shuffled). These rankings can mislead in at least two ways. One problem is correlated features (33 pairs have $|r| \ge 0.9$). In Random Forest, \texttt{defending\_standing\_tackle} ($r = 0.978$ with \texttt{defending\_sliding\_tackle} and \texttt{defending}) is 6th in built-in importance, yet 46th (near zero) in permutation importance. When we shuffle it, the model simply uses the other similar features. The same happens with goalkeeping ratings, because several GK columns carry almost the same information. Another problem is that built-in importance comes from training data, so it can give high ranks to features that do not help on validation. In Gradient Boosting, \texttt{skill\_moves} is 4th in built-in importance but drops to 39th in permutation importance. Rankings also change by model, since Random Forest puts \texttt{defending\_sliding\_tackle} first while Gradient Boosting puts \texttt{defending} first.

@@ -1,0 +1,5 @@
+,share_of_weightings_won
+LogReg,0.8158
+k-NN,0.1818
+RandomForest,0.0
+GradientBoosting,0.0024

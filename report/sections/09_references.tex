@@ -1,0 +1,28 @@
+\section{References and reproducibility appendix}
+
+\paragraph{Repository.} \url{https://github.com/emirylmaz/ceng463-ml-evaluation-study}
+
+\paragraph{Reproduce.}
+\begin{verbatim}
+pip install -r requirements.txt
+cd notebooks
+jupyter nbconvert --to notebook --execute --inplace q1_data.ipynb
+jupyter nbconvert --to notebook --execute --inplace q2_classification.ipynb
+jupyter nbconvert --to notebook --execute --inplace q3_regression.ipynb
+jupyter nbconvert --to notebook --execute --inplace q4_trees_ensembles.ipynb
+jupyter nbconvert --to notebook --execute --inplace q5_selection.ipynb
+cd ../report && python make_tables.py
+\end{verbatim}
+\texttt{q1\_data.ipynb} writes the frozen split (\texttt{results/splits.csv}); every later notebook reads it. All tables and figures of this report are regenerated from \texttt{results/} by \texttt{report/make\_tables.py}.
+
+\paragraph{Configuration.} \sloppy Seed 42; stratified 60/20/20 split; 5-fold (stratified) CV; selection metric Macro-F1 (classification) and MAE (regression); search spaces in Table~\ref{tab:grids}; shared preprocessing in \texttt{src/common.py}.
+
+\begin{thebibliography}{9}
+\bibitem{fifa22} S.~Leone, \emph{FIFA 22 complete player dataset}, Kaggle, CC0 public domain. \url{https://www.kaggle.com/datasets/stefanoleone992/fifa-22-complete-player-dataset} (file \texttt{players\_22.csv}).
+\bibitem{sklearn} F.~Pedregosa et al., Scikit-learn: Machine learning in Python, \emph{Journal of Machine Learning Research}, 12:2825--2830, 2011.
+\bibitem{breiman} L.~Breiman, Random forests, \emph{Machine Learning}, 45(1):5--32, 2001.
+\bibitem{friedman} J.~H.~Friedman, Greedy function approximation: a gradient boosting machine, \emph{Annals of Statistics}, 29(5):1189--1232, 2001.
+\bibitem{adaboost} Y.~Freund and R.~E.~Schapire, A decision-theoretic generalization of on-line learning and an application to boosting, \emph{Journal of Computer and System Sciences}, 55(1):119--139, 1997.
+\bibitem{efron} B.~Efron and R.~J.~Tibshirani, \emph{An Introduction to the Bootstrap}, Chapman \& Hall, 1993.
+\bibitem{esl} T.~Hastie, R.~Tibshirani and J.~Friedman, \emph{The Elements of Statistical Learning}, 2nd ed., Springer, 2009.
+\end{thebibliography}

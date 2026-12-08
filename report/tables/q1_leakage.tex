@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Leakage demonstration: 5-fold CV Macro-F1 on the training set (difference to the valid pipeline in brackets).}
+\label{tab:q1leak}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrr}
+\toprule
+Procedure & Description & LogReg & k-NN & DecisionTree \\
+\midrule
+valid & valid pipeline & 0.9069 & 0.8809 & 0.8523 \\
+L1 (invalid) & preprocessing fitted on all rows & 0.9068 (+0.0000) & 0.8814 (+0.0005) & 0.8523 (+0.0000) \\
+L2 (invalid) & club\_position as feature & 0.9202 (+0.0134) & 0.8867 (+0.0058) & 0.8594 (+0.0071) \\
+L3 (invalid) & oversampling before CV split & 0.9093 (+0.0024) & 0.9039 (+0.0230) & 0.9465 (+0.0943) \\
+L3 (valid) & oversampling inside training folds & 0.9027 (-0.0042) & 0.8518 (-0.0291) & 0.8438 (-0.0085) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[section]{placeins}
+\usepackage{needspace}
+\usepackage{parskip}
+\raggedbottom
+\let\OldSection\section\renewcommand{\section}{\FloatBarrier\needspace{0.35\textheight}\OldSection}
+\let\OldSubsection\subsection\renewcommand{\subsection}{\FloatBarrier\needspace{0.25\textheight}\OldSubsection}
+\let\OldSubsubsection\subsubsection\renewcommand{\subsubsection}{\FloatBarrier\needspace{0.2\textheight}\OldSubsubsection}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small}
+\setlength{\emergencystretch}{3em}
+\graphicspath{{figures/}}
+
+% Draft marker: every box must be replaced by your own text before submission.
+\newcommand{\WRITE}[2]{\par\smallskip\noindent\fcolorbox{red}{red!4}{\parbox{0.97\linewidth}{\small\sloppy
+  \textbf{\textcolor{red}{TO WRITE:}} #1\par\smallskip\textit{Numbers you may need:} #2}}\par\smallskip}
+
+\title{CENG 463 -- Machine Learning\\Take-Home Midterm Report}
+\author{Emir Yılmaz \quad Student ID: 310201007}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\noindent Code and results: \url{https://github.com/emirylmaz/ceng463-ml-evaluation-study}
+
+\tableofcontents
+\clearpage
+
+\input{sections/01_introduction}
+\input{sections/02_data_audit}
+\input{sections/03_methods}
+\input{sections/04_validation}
+\input{sections/05_results}
+\input{sections/06_errors_robustness}
+\input{sections/07_selection_test}
+\input{sections/08_llm}
+\input{sections/09_references}
+\end{document}

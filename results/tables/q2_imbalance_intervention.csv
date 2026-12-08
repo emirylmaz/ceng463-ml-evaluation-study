@@ -1,0 +1,8 @@
+model,variant,accuracy,macro_f1,recall_GK,recall_DEF,recall_MID,recall_FWD
+LogReg,original,0.896,0.9078,1.0,0.9335,0.8763,0.8084
+LogReg,oversampled (train only),0.8883,0.9029,1.0,0.9273,0.8223,0.8818
+GaussianNB,original,0.7879,0.8249,1.0,0.8022,0.6731,0.8601
+GaussianNB,oversampled (train only),0.7877,0.8247,1.0,0.7991,0.6709,0.8682
+k-NN,original,0.8849,0.8991,1.0,0.8944,0.8998,0.7731
+k-NN,oversampled (train only),0.8701,0.8885,1.0,0.8921,0.8109,0.8696
+LogReg,class_weight=balanced,0.8898,0.9036,1.0,0.9382,0.8152,0.8845

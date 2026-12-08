@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{One-time evaluation of the frozen candidates on the test set (3,848 players).}
+\label{tab:q5test}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Selected & Test accuracy & Test Macro-F1 & Test ROC-AUC & Val. Macro-F1 & CV Macro-F1 \\
+\midrule
+LogReg & True & 0.8807 & 0.8927 & 0.9807 & 0.9078 & 0.9083 \\
+k-NN & False & 0.8721 & 0.8860 & 0.9775 & 0.8991 & 0.8915 \\
+RandomForest & False & 0.8927 & 0.9032 & 0.9817 & 0.9099 & 0.9076 \\
+GradientBoosting & False & 0.8981 & 0.9069 & 0.9824 & 0.9118 & 0.9089 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

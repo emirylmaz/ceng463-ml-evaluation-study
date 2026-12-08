@@ -1,0 +1,23 @@
+\section{Introduction, research questions and datasets}
+
+This study applies the full supervised-learning workflow covered in the course to one real dataset: data audit and leakage control, classification, regression, tree ensembles, and model selection under robustness and uncertainty. All five questions use the same data and the same frozen train/validation/test partition, so that results can be compared across questions.
+
+\paragraph{Research questions.}
+\begin{itemize}
+  \item \textbf{Q1.} Which properties of the data threaten a trustworthy estimate, and how large is the effect of specific leakage mistakes?
+  \item \textbf{Q2.} How do Logistic Regression, Naive Bayes and $k$-NN compare on the task, and which errors remain?
+  \item \textbf{Q3.} How do model complexity and regularization affect the prediction of a continuous target (market value)?
+  \item \textbf{Q4.} How do a single decision tree, bagging and boosting trade interpretability for predictive power?
+  \item \textbf{Q5.} Which model should be chosen when performance, robustness, uncertainty, interpretability and cost are all considered?
+\end{itemize}
+
+\paragraph{Dataset.} FIFA 22 complete player dataset \cite{fifa22}, published on Kaggle under the CC0 public-domain licence: 19{,}239 players and 110 columns describing EA Sports ratings (0--99 attribute ratings, summary ratings), physical profile, club, league, contract and market information.
+
+\begin{itemize}
+  \item \textbf{Classification target (Q1, Q2, Q4, Q5):} the player's position group derived from the first (primary) listed position: GK; DEF (CB, LB, RB, LWB, RWB); MID (CDM, CM, CAM, LM, RM); FWD (ST, CF, LW, RW). Class shares: GK 11.1\%, DEF 33.2\%, MID 36.6\%, FWD 19.1\%.
+  \item \textbf{Regression target (Q3):} market value \texttt{value\_eur}; the 74 players without a value are removed.
+\end{itemize}
+
+This FIFA 22 dataset was mainly chosen for practical and technical reasons, it is big enough to be a real-world problem but small enough to run cross-validation and ensemble models in a reasonable time. It is also an openly published dataset under a CC0 licence, which makes all experiments easy to reproduce. Additionally, the dataset contains quality issues like missing summary ratings for goalkeepers, strongly correlated features and columns with leakage risk, so these issues provide good material for the data audit and leakage experiments in Q1. Also, football is a familiar domain so football roles and player skills are easy to understand and it is easier to check whether model predictions and errors make sense.
+
+Using two targets on the same players makes it possible to test both classification and regression in one study. Predicting the four position groups (GK, DEF, MID, FWD) checks whether a model can tell the player's main position using only the player's skill ratings and physical profile. If the model performs well, it shows that the ratings and physical profile clearly reflect the player role. The mistakes are especially useful because they usually happen in in-between roles, for example LM and RM, where it is unclear whether the player is a winger or a midfielder, or players such as CAM and CDM who support both attack and defence. Predicting the market values, from 9{,}000 to 194 million euros, adds a realistic regression problem, because values are highly skewed and top players like Mbappe and Haaland create extreme outliers. So this dataset is suitable for studying model complexity and regularization in Q3. In practice, football scouts could use a position classification model to see if a player can meet a position's needs and value regression model can be a starting baseline to spot anomalous values and to provide a starting value for new players.

@@ -1,0 +1,48 @@
+\section{Methods and experimental design (Q1--Q5)}\label{sec:methods}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=5mm and 7mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, minimum height=9mm, inner sep=3pt},
+  data/.style={box, fill=gray!12}, proc/.style={box, fill=blue!8}, test/.style={box, fill=red!10},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[data] (raw) {FIFA 22\\19{,}239 players};
+\node[proc, right=of raw] (audit) {Audit, column roles\\(drop leakage, IDs, sparse)};
+\node[proc, right=of audit] (split) {Stratified split\\seed 42};
+\node[data, below=9mm of split, xshift=-44mm] (train) {Train 60\%\\11{,}543};
+\node[data, below=9mm of split] (val) {Validation 20\%\\3{,}848};
+\node[test, below=9mm of split, xshift=44mm] (testset) {Test 20\%\\3{,}848};
+\node[proc, below=of train] (pipe) {Pipeline fitted on\\training folds only};
+\node[proc, below=of pipe] (cv) {5-fold stratified CV:\\tuning (Q2--Q4), Q5a};
+\node[proc] (compare) at (val |- cv) {Comparison, error analysis,\\robustness (Q2--Q5)};
+\node[proc, below=of compare] (freeze) {Freeze models and\\selection rule (Q5d)};
+\node[test] (final) at (testset |- freeze) {One final\\evaluation (Q5e)};
+\draw[arr] (raw) -- (audit); \draw[arr] (audit) -- (split);
+\draw[arr] (split) -- (train); \draw[arr] (split) -- (val); \draw[arr] (split) -- (testset);
+\draw[arr] (train) -- (pipe); \draw[arr] (pipe) -- (cv); \draw[arr] (cv) -- (compare);
+\draw[arr] (val) -- (compare); \draw[arr] (compare) -- (freeze); \draw[arr] (freeze) -- (final);
+\draw[arr] (testset) -- node[right, font=\scriptsize, align=left]{untouched\\until here} (final);
+\end{tikzpicture}
+\caption{Experimental protocol.}\label{fig:protocol}
+\end{figure}
+
+\paragraph{Classification (Q2, Q4).} Majority-class dummy, Logistic Regression (multinomial), Gaussian Naive Bayes, $k$-NN, Decision Tree, Random Forest, AdaBoost (depth-1 trees) and Gradient Boosting (depth-3 trees). The selection metric is Macro-F1; accuracy, per-class precision/recall/F1, confusion matrices and multiclass ROC-AUC (one-vs-rest, macro-averaged: each class is scored against the rest and the four AUCs are averaged with equal weight) are also reported.
+
+\paragraph{Regression (Q3).} Dummy (training mean), OLS, Ridge, Lasso and Random Forest. Every linear model is fitted on the raw target and on $\log(1+\text{value})$; predictions of log models are transformed back with $\exp(\cdot)-1$, so all errors are reported in euros. Metrics: MAE, RMSE, $R^2$; the selection metric is CV MAE. Model complexity is studied with OLS on polynomial terms (degree 1--8) of \texttt{overall}, \texttt{potential} and \texttt{age}.
+
+\paragraph{Class imbalance (Q2d).} Per-class errors, and two interventions applied to training data only: random oversampling of every class to the size of the largest class, and \texttt{class\_weight=balanced} for Logistic Regression.
+
+\paragraph{Error analysis (Q2e).} The finalized candidate is the Q2 model with the highest CV Macro-F1. Three misclassified validation players are drawn (seed 42) from each of the four most frequent confusion pairs. Players listed in more than one position group are compared with single-group players within the same primary position; a lenient accuracy counts a prediction as correct if it matches any listed group; abstention uses the ratio $p_{(1)}/p_{(2)}$ of the two largest class probabilities.
+
+\paragraph{Feature importance (Q4e).} Built-in impurity importance (training data; one-hot columns summed back to their original feature) is compared with permutation importance on the validation set (5 repeats, Macro-F1).
+
+\paragraph{Robustness (Q5b).} Each candidate is trained once on the training set. At severity $r\in\{0, 0.1, 0.25, 0.5\}$, a fraction $r$ of the numeric values of every validation player is set to missing and imputed by the pipeline with the training median; five fixed masks (seeds 0--4) per severity, identical for all models.
+
+\paragraph{Uncertainty (Q5c).} Paired bootstrap of the Macro-F1 difference between the two best candidates on their out-of-fold predictions: sampling unit = player, 2{,}000 resamples, seed 42, 95\% percentile interval.
+
+\paragraph{Multi-criteria selection (Q5d).} Five criteria, normalised to $[0,1]$ (higher is better) and combined with weights: performance 0.40 (CV Macro-F1, min--max), robustness 0.20 (Macro-F1 drop from 0\% to 50\% missing, min--max inverted), interpretability 0.15 and implementation simplicity 0.10 (judgement scores 1--5, mapped by $(s-1)/4$), cost 0.15 ($\log_{10}$ of fit + predict seconds, min--max inverted). Sensitivity: each weight removed, halved, doubled and tripled; 5{,}000 random weight vectors from Dirichlet$(1,\dots,1)$; and a sweep of the performance weight from 0 to 1.
+
+Interpretability was scored by both the whole model and single predictions. Logistic Regression scores 4 because its 4$\times$66 coefficients directly show how each feature affects a class. It loses one point since 33 feature pairs have $|r| \ge 0.9$ and $C=100$ is weak regularization, so reading single coefficients can be misleading. $k$-NN, Random Forest and Gradient Boosting all score 2. $k$-NN has no global model and just keeps all 11{,}543 training players; showing the 41 closest players makes sense, but it does not say which skills mattered. Random Forest and Gradient Boosting are too large to read, and their built-in importances disagree with permutation importance in Q4e.
+
+Simplicity is compared to the course lab code. Logistic Regression scores 5: it uses the standard lab \texttt{Pipeline} and \texttt{GridSearchCV} and is only 0.01 MB. $k$-NN scores 4; its grid is simple too, but it stores all training data (6.2 MB) and needs scaling. Random Forest scores 3 because it has four interacting hyperparameters and takes 45 MB. Gradient Boosting scores 2: it was only fitted with fixed settings in the labs, whereas here we used a custom \texttt{staged\_predict} CV loop to run faster; a plain \texttt{GridSearchCV} would give the same result, only slower.
+
+Performance gets the highest weight (0.40) because predicting the right position is the main goal. Robustness is second (0.20) since missing player ratings are a realistic risk. Interpretability (0.15) and cost (0.15) matter in a scouting tool, just less than accuracy and robustness. Simplicity gets the lowest weight (0.10) because extra coding work is paid only once. Q5d tests how much changing these weights affects the winner.

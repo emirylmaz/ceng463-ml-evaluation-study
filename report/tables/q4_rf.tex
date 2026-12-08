@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Random Forest: one parameter varied at a time (others at n\_estimators=100, max\_depth=None, max\_features=sqrt).}
+\label{tab:q4rf}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrr}
+\toprule
+Parameter & Value & Train Macro-F1 & Val. Macro-F1 \\
+\midrule
+n\_estimators & 10 & 0.9950 & 0.9000 \\
+n\_estimators & 50 & 0.9999 & 0.9117 \\
+n\_estimators & 100 & 1.0000 & 0.9129 \\
+n\_estimators & 300 & 1.0000 & 0.9141 \\
+n\_estimators & 500 & 1.0000 & 0.9136 \\
+max\_depth & 5 & 0.8777 & 0.8784 \\
+max\_depth & 10 & 0.9483 & 0.9087 \\
+max\_depth & 20 & 1.0000 & 0.9106 \\
+max\_depth & -- & 1.0000 & 0.9129 \\
+max\_features & sqrt & 1.0000 & 0.9129 \\
+max\_features & 0.3 & 1.0000 & 0.9087 \\
+max\_features & 0.6 & 1.0000 & 0.9092 \\
+max\_features & 1.0 & 1.0000 & 0.9059 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

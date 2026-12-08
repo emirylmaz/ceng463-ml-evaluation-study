@@ -1,0 +1,5 @@
+model,selected,test_accuracy,test_macro_f1,test_roc_auc_ovr_macro,val_macro_f1,cv_macro_f1
+LogReg,True,0.8807,0.8927,0.9807,0.9078,0.9083
+k-NN,False,0.8721,0.886,0.9775,0.8991,0.8915
+RandomForest,False,0.8927,0.9032,0.9817,0.9099,0.9076
+GradientBoosting,False,0.8981,0.9069,0.9824,0.9118,0.9089

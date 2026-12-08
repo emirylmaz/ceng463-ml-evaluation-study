@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Gradient Boosting: top 10 features by built-in importance, with permutation importance on the validation set.}
+\label{tab:q4impgb}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+Feature & Built-in & Perm. mean & Perm. std & Built-in rank & Perm. rank \\
+\midrule
+defending & 0.1440 & 0.0286 & 0.0014 & 1 & 1 \\
+shooting & 0.1439 & 0.0067 & 0.0010 & 2 & 10 \\
+defending\_sliding\_tackle & 0.1022 & 0.0207 & 0.0011 & 3 & 2 \\
+skill\_moves & 0.0969 & 0.0004 & 0.0003 & 4 & 39 \\
+mentality\_vision & 0.0825 & 0.0156 & 0.0016 & 5 & 6 \\
+skill\_long\_passing & 0.0794 & 0.0195 & 0.0026 & 6 & 3 \\
+attacking\_heading\_accuracy & 0.0725 & 0.0190 & 0.0025 & 7 & 4 \\
+attacking\_crossing & 0.0341 & 0.0148 & 0.0010 & 8 & 7 \\
+goalkeeping\_positioning & 0.0322 & 0.0008 & 0.0006 & 9 & 31 \\
+attacking\_finishing & 0.0276 & 0.0175 & 0.0016 & 10 & 5 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Decision tree: five best settings by 5-fold CV Macro-F1.}
+\label{tab:q4dt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+ccp\_alpha & Criterion & max\_depth & min\_samples\_leaf & CV mean & CV std & Train mean \\
+\midrule
+0.0010 & gini & -- & 20 & 0.8754 & 0.0027 & 0.8900 \\
+0.0010 & gini & 12.0000 & 20 & 0.8754 & 0.0027 & 0.8900 \\
+0.0010 & gini & 20.0000 & 20 & 0.8754 & 0.0027 & 0.8900 \\
+0.0010 & gini & 8.0000 & 20 & 0.8751 & 0.0030 & 0.8898 \\
+0.0010 & gini & 8.0000 & 1 & 0.8749 & 0.0025 & 0.8903 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

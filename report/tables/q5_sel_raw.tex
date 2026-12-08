@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Multi-criteria table: raw measures.}
+\label{tab:q5selraw}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & CV Macro-F1 & Drop at 50\% missing & Fit + predict (s) & Interpretability (1-5) & Simplicity (1-5) \\
+\midrule
+LogReg & 0.9083 & 0.2721 & 0.48 & 4 & 5 \\
+GradientBoosting & 0.9089 & 0.2572 & 36.91 & 2 & 2 \\
+RandomForest & 0.9076 & 0.3164 & 5.22 & 2 & 3 \\
+k-NN & 0.8915 & 0.2202 & 0.19 & 2 & 4 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

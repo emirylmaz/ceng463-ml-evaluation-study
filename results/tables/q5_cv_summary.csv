@@ -1,0 +1,7 @@
+,macro_f1,macro_f1,accuracy,accuracy
+,mean,std,mean,std
+model,,,,
+LogReg,0.9083,0.0028,0.8977,0.0029
+k-NN,0.8915,0.004,0.8772,0.0056
+RandomForest,0.9076,0.0023,0.8977,0.0023
+GradientBoosting,0.9089,0.0027,0.8992,0.0029

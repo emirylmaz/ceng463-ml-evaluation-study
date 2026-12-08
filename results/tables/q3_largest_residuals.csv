@@ -1,0 +1,11 @@
+,model,player,actual,predicted,residual,age,overall,potential,position_group,league_name,club_contract_valid_until,international_reputation
+6,Lasso (log1p),K. Mbappé,194000000.0,377912386.0,-183912386.0,22,91,95,FWD,French Ligue 1,2022.0,4
+127,Lasso (log1p),M. Maignan,49500000.0,26666288.0,22833712.0,25,84,89,GK,Italian Serie A,2026.0,2
+39,Lasso (log1p),Marquinhos,90500000.0,69880887.0,20619113.0,27,87,90,DEF,French Ligue 1,2024.0,3
+272,Lasso (log1p),A. Isak,45000000.0,65403848.0,-20403848.0,21,82,86,FWD,Spain Primera Division,2026.0,2
+493,Lasso (log1p),D. Henderson,36000000.0,16715032.0,19284968.0,24,80,87,GK,English Premier League,2025.0,2
+6,RandomForest (log1p),K. Mbappé,194000000.0,102735694.0,91264306.0,22,91,95,FWD,French Ligue 1,2022.0,4
+21,RandomForest (log1p),G. Donnarumma,119500000.0,47573474.0,71926526.0,22,89,93,GK,French Ligue 1,2026.0,3
+12,RandomForest (log1p),T. Courtois,85500000.0,51231303.0,34268697.0,29,89,91,GK,Spain Primera Division,2026.0,4
+195,RandomForest (log1p),F. Chiesa,80500000.0,55318590.0,25181410.0,23,83,91,FWD,Italian Serie A,2022.0,3
+198,RandomForest (log1p),João Félix,82000000.0,58988106.0,23011894.0,21,83,91,FWD,Spain Primera Division,2026.0,2

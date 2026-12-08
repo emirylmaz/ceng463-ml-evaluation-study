@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Per-class F1 and recall on the validation set.}
+\label{tab:q2pc}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & GK F1 & DEF F1 & MID F1 & FWD F1 & GK rec. & DEF rec. & MID rec. & FWD rec. \\
+\midrule
+Dummy & 0.000 & 0.000 & 0.535 & 0.000 & 0.000 & 0.000 & 1.000 & 0.000 \\
+LogReg & 1.000 & 0.933 & 0.861 & 0.836 & 1.000 & 0.933 & 0.876 & 0.808 \\
+GaussianNB & 1.000 & 0.810 & 0.699 & 0.791 & 1.000 & 0.802 & 0.673 & 0.860 \\
+k-NN & 1.000 & 0.916 & 0.851 & 0.829 & 1.000 & 0.894 & 0.900 & 0.773 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

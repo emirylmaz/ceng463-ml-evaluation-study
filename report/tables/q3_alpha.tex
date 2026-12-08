@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Regularization strength selected by 5-fold CV MAE.}
+\label{tab:q3alpha}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrr}
+\toprule
+Model & Target & Selected alpha & CV MAE \\
+\midrule
+Lasso & raw & 1e+06 & 2{,}047{,}592 \\
+Lasso & log1p & 0.0003 & 579{,}385 \\
+Ridge & raw & 10 & 2{,}245{,}360 \\
+Ridge & log1p & 10 & 580{,}091 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

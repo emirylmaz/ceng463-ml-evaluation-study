@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Dataset audit (FIFA 22, classification task).}
+\label{tab:q1audit}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lp{10.5cm}}
+\toprule
+Item & Value \\
+\midrule
+Domain & FIFA 22 player ratings (EA Sports), Kaggle, CC0 \\
+Rows / columns & 19,239 / 110 \\
+Target & position group from primary position: GK / DEF / MID / FWD \\
+Class distribution & GK 11.1\%, DEF 33.2\%, MID 36.6\%, FWD 19.1\% \\
+Features used & 45 numeric + 3 categorical \\
+Columns dropped & 54 (identifier, leakage, sparse, behaviour tags, high cardinality) \\
+Missing values (used features) & 6 summary ratings, 2,132 rows, all goalkeepers \\
+Duplicates & 0 rows, 0 identical feature vectors \\
+Out-of-range ratings & 0 \\
+Anomalies & age max 54 (K. Miura, genuine); body\_type 'Unique' for 136 star players \\
+Label ambiguity & 20.3\% of players listed in more than one group \\
+Strongest leakage evidence & argmax position rating = label for 79.4\%; jersey 1 = GK 100\% \\
+Split & stratified 60/20/20, seed 42: train 11,543, val 3,848, test 3,848 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

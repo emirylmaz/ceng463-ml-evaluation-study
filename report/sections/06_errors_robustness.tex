@@ -1,0 +1,68 @@
+\section{Error analysis, robustness, uncertainty and limitations}\label{sec:errors}
+
+\subsection{Class imbalance (Q2d)}
+\input{tables/q2_imb}
+
+Class imbalance here is moderate (MID 36.6\%, DEF 33.2\%, FWD 19.1\%, GK 11.1\%) and being a small class does not automatically mean more errors. In Table~\ref{tab:q2imb}, Logistic Regression gets 1.000 recall on GK even though GK is the smallest class, because goalkeepers have completely different ratings. FWD has the lowest recall (0.808), mostly because forwards overlap with MID rather than only because FWD is smaller.
+
+Balancing the training data does not improve overall scores. Oversampling raises LogReg's FWD recall from 0.808 to 0.882, yet MID recall drops from 0.876 to 0.822, so Macro-F1 drops from 0.908 to 0.903. \texttt{class\_weight=balanced} gives almost the same result (FWD 0.884, MID 0.815, Macro-F1 0.904), and $k$-NN shows the same trade-off under oversampling (FWD 0.773 to 0.870, Macro-F1 0.899 to 0.888). Overall accuracy can also hide class errors. LogReg has 0.896 accuracy while missing about 19\% of forwards, and Gaussian NB has 0.788 accuracy while its MID recall is only 0.673. For a scout searching for forwards, overall accuracy alone would hide that.
+
+\subsection{Classification errors (Q2e)}
+The finalized candidate is Logistic Regression (highest CV Macro-F1 in Q2); it misclassifies 400 of 3{,}848 validation players.
+
+\input{tables/q2_pairs}
+\input{tables/q2_examples}
+\input{tables/q2_ambig}
+\input{tables/q2_abst}
+
+In Table~\ref{tab:q2pairs}, 397 of the 400 mistakes of Logistic Regression involve MID. The 12 sampled players in Table~\ref{tab:q2ex} cover two borders: six between MID and FWD and six between DEF and MID. The training class means explain why: DEF averages 63.8 defending, MID 51.4 defending and 62.5 passing, and FWD 31.4 defending and 64.3 shooting. Wide players often sit on the MID/FWD border. Rony Lopes (RW, LW, RM) has 75 passing, so he looks like a midfielder, while J.\ Allevinah (LM, RM) has 86 pace, 69 shooting and 28 defending and is predicted FWD with 0.89 probability, so some confident mistakes come from the player's own profile, not from label ambiguity. On the DEF/MID border, defensive midfielder M.\ de Roon has 82 defending and looks like a defender, while wingback C.\ Ansaldi has 76 passing and looks like a midfielder.
+
+Multi-group players are 20\% of the validation set but cause 219 of the 400 errors (accuracy 0.716 vs.\ 0.941 for single-group players). Within the same primary position the gap stays around 0.21--0.22 for LM, CB, ST and CDM (Table~\ref{tab:q2amb}), and if any listed group counts as correct, accuracy rises from 0.896 to 0.951.
+
+Without using test labels, two changes could help. Abstaining when $p_1/p_2 < 3$ (Table~\ref{tab:q2abst}) keeps 84.9\% of players at 0.945 accuracy, and 43.8\% of the abstained players are multi-group. The target could also be redefined, for example with multi-label positions or a separate winger group.
+
+\subsection{Regression residuals (Q3e)}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{q3_predictions_residuals.png}
+\caption{Predicted vs.\ actual value and residuals vs.\ prediction (validation set) for the best linear model (Lasso, log1p) and the Random Forest (log1p).}\label{fig:q3res}
+\end{figure}
+\input{tables/q3_resid}
+\input{tables/q3_band}
+
+In Table~\ref{tab:q3models}, MAE is the typical error in euros, RMSE is also in euros but punishes big mistakes heavily, and $R^2$ is the unitless share of variance explained. On validation, \texttt{log1p} Random Forest reaches 207{,}678 EUR MAE, 2.19M EUR RMSE and 0.922 $R^2$, well ahead of \texttt{log1p} Lasso (540{,}226 EUR MAE, 0.815 $R^2$) and the Dummy model (3.14M EUR MAE). Raw Random Forest scores better on validation (183{,}812 EUR MAE, 0.947 $R^2$), although \texttt{log1p} won on CV. Because values are strongly skewed, RMSE is 6 to 11 times larger than MAE for these models, so a few very expensive players dominate the squared error.
+
+Figure~\ref{fig:q3res} and Table~\ref{tab:q3band} show two main residual patterns, where residual equals actual minus predicted. Errors widen into a funnel as predicted value grows, since a steady percentage error on the log scale becomes millions of euros for star players. Both models also underpredict expensive players on average (mean residual above 20M EUR: +3.87M EUR for Lasso, +4.12M EUR for Random Forest), while for players below 1M EUR Random Forest is almost unbiased ($-1{,}283$ EUR), so the systematic error sits at the top of the market.
+
+Table~\ref{tab:q3resid} lists the five largest residuals for each model. Random Forest underpredicts all five of its worst cases, led by K.\ Mbapp\'e at 194M actual vs.\ 103M predicted, because trees average training leaves and cannot extrapolate above the highest training value of 137.5M EUR. Lasso does the opposite on Mbapp\'e, overpredicting him at 378M EUR because a linear model on the log scale grows exponentially at extreme ratings. Four of the ten worst cases are underpredicted goalkeepers (Donnarumma, Courtois, Maignan, Henderson), which suggests elite goalkeepers are priced differently from outfield players with similar ratings. Position interactions or a separate goalkeeper model, together with a relative error metric, would be natural next steps.
+
+\subsection{Robustness (Q5b)}
+\input{tables/q5_robust}
+\begin{figure}[H]\centering
+\includegraphics[width=0.6\linewidth]{q5_robustness.png}
+\caption{Validation Macro-F1 vs.\ share of missing numeric values (mean $\pm$ std over five masks).}\label{fig:q5rob}
+\end{figure}
+
+In Table~\ref{tab:q5robust} and Figure~\ref{fig:q5rob}, the model ranking changes as more numeric values go missing. At 10\% missing, $k$-NN loses only 0.010, Random Forest loses 0.014 and Gradient Boosting loses 0.019, so the two tree models stay on top. Logistic Regression drops the most early on, losing 0.060 down to 0.848. At 25\% and 50\% missing, $k$-NN takes first place. From 0\% to 50\% missing, $k$-NN has the smallest total drop at 0.220, followed by Gradient Boosting at 0.257, Logistic Regression at 0.272 and Random Forest at 0.316.
+
+These differences likely come from how each model uses the features. Logistic Regression multiplies every feature by a fixed weight, so replacing 10\% of values with the median hurts it right away. $k$-NN uses all 45 numeric features to find similar players, so losing some features does not change the neighbours much. The tree models split on many different features, so at 10\% missing only some splits receive a median value and the other trees and correlated features still carry the signal; at 50\% missing the key split features are replaced too often and Random Forest drops to last place at 0.594.
+
+\subsection{Uncertainty (Q5c)}
+\input{tables/q5_boot}
+\begin{figure}[H]\centering
+\includegraphics[width=0.6\linewidth]{q5_bootstrap.png}
+\caption{Bootstrap distribution of the Macro-F1 difference (GB $-$ LogReg).}\label{fig:q5boot}
+\end{figure}
+
+Table~\ref{tab:q5boot} and Figure~\ref{fig:q5boot} show a paired bootstrap of the Macro-F1 difference between Gradient Boosting and Logistic Regression on out-of-fold predictions for the 11{,}543 training players. Each player is one sampling unit, and we ran 2{,}000 resamples with seed 42. The observed difference is +0.0006, the 95\% interval is $[-0.0029, +0.0040]$, and 61.3\% of resamples are above zero.
+
+Because the 95\% interval includes zero, there is no clear evidence that Gradient Boosting beats Logistic Regression on this data. Any real difference in out-of-fold Macro-F1 is small, roughly within $\pm 0.004$. This does not prove the two models are equal. It only means the difference is too small to separate from sampling noise. The interval also covers only player resampling on fixed predictions, not training randomness, a new split, or another season like FIFA 23. Since these are training-set out-of-fold predictions, it does not directly tell us the test-set difference either.
+
+\subsection{Limitations and threats to validity}
+Several limits affect how far we can trust these results:
+\begin{itemize}
+  \item \textbf{EA-assigned ratings.} The player ratings are made by EA Sports, not measured in real matches. Our models learn EA's rating system, so the results may not hold on real match data.
+  \item \textbf{Label ambiguity and goalkeeper values.} Since 20.3\% of players belong to more than one position group, picking only the first position adds label noise. The six median-filled summary ratings for goalkeepers also have no real football meaning.
+  \item \textbf{One season and one split.} All tests use only FIFA 22 and one 60/20/20 split, so scores and rankings could change on another season or split.
+  \item \textbf{Selection scaling and run times.} In Q5d, min--max scaling stretches a tiny 0.017 CV Macro-F1 range across 0 to 1, even though the bootstrap saw no clear gap between the top two models. The cost score also uses measured run times, which change slightly across runs and can shift final scores by a tiny amount without changing the winner.
+  \item \textbf{Tuning and robustness limits.} Gradient Boosting's \texttt{max\_depth} was not tuned and stayed at the default of 3. Also, robustness in Q5b only tested random missing numbers, not noisy features or changes between seasons.
+\end{itemize}

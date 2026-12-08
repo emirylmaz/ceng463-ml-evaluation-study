@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Tree models and the Logistic Regression reference on the validation set (times in seconds).}
+\label{tab:q4comp}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Val. Macro-F1 & Val. accuracy & Train Macro-F1 & Fit (s) & Predict (s) \\
+\midrule
+Decision Tree & 0.8774 & 0.8599 & 0.8871 & 0.17 & 0.009 \\
+Random Forest & 0.9099 & 0.8986 & 1.0000 & 5.49 & 0.117 \\
+AdaBoost & 0.8456 & 0.8228 & 0.8471 & 6.53 & 0.131 \\
+Gradient Boosting & 0.9118 & 0.9010 & 0.9514 & 38.62 & 0.038 \\
+Logistic Regression (Q2) & 0.9078 & 0.8960 & 0.9123 & 0.48 & 0.009 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

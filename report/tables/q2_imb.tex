@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Class-imbalance interventions (training data only), validation set.}
+\label{tab:q2imb}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Variant & Accuracy & Macro-F1 & Recall GK & Recall DEF & Recall MID & Recall FWD \\
+\midrule
+LogReg & original & 0.896 & 0.908 & 1.000 & 0.933 & 0.876 & 0.808 \\
+LogReg & oversampled (train only) & 0.888 & 0.903 & 1.000 & 0.927 & 0.822 & 0.882 \\
+GaussianNB & original & 0.788 & 0.825 & 1.000 & 0.802 & 0.673 & 0.860 \\
+GaussianNB & oversampled (train only) & 0.788 & 0.825 & 1.000 & 0.799 & 0.671 & 0.868 \\
+k-NN & original & 0.885 & 0.899 & 1.000 & 0.894 & 0.900 & 0.773 \\
+k-NN & oversampled (train only) & 0.870 & 0.888 & 1.000 & 0.892 & 0.811 & 0.870 \\
+LogReg & class\_weight=balanced & 0.890 & 0.904 & 1.000 & 0.938 & 0.815 & 0.884 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,79 @@
+\section{Data audit, preprocessing and leakage controls (Q1)}
+
+\subsection{Audit (Q1a)}
+Table~\ref{tab:q1audit} summarises the audit. Every one of the 110 columns was assigned a role (Table~\ref{tab:q1roles}); 48 are used for classification.
+
+\input{tables/q1_dataset_audit}
+\input{tables/q1_roles}
+
+\paragraph{Dropped columns.}
+\begin{itemize}
+  \item \textbf{Identifiers} (13): IDs, names, URLs, date of birth (age is kept), club join date.
+  \item \textbf{Position leakage} (32): listed positions (the source of the label), club and national line-up slots, jersey numbers, and the 27 per-position ratings (\texttt{ls} \dots\ \texttt{gk}). The position with the highest rating gives the correct group for 79.4\% of players; jersey number 1 is a goalkeeper in 100\% of cases.
+  \item \textbf{Sparse} (4): at least 85\% missing.
+  \item \textbf{Behaviour tags} (1): \texttt{player\_traits}, a comma-separated list of in-game tags, missing for about half of the players.
+  \item \textbf{High cardinality} (2): club (701 values) and nationality (163 values) names.
+  \item \textbf{Classification only:} \texttt{overall} and \texttt{potential} are excluded because EA computes \texttt{overall} for the player's own position (it equals the rating at the primary position for 52.9\% of players); market, reputation, league and contract columns are used in Q3 only.
+  \item \textbf{Q3 only:} \texttt{release\_clause\_eur} (Spearman 0.98 with the target) and \texttt{wage\_eur} (0.72) are removed as derived from the same valuation.
+\end{itemize}
+
+\paragraph{Missing values, duplicates, anomalies.} The six summary ratings (\texttt{pace} \dots\ \texttt{physic}) are missing for exactly the 2{,}132 goalkeepers. There are no duplicated rows or identical feature vectors, and all ratings lie in $[1,99]$. The oldest player is 54 (a genuine record). 20.3\% of players are listed at positions from more than one group; this flag is used only for evaluation (Section~\ref{sec:errors}).
+
+\subsection{Partition (Q1b)}
+A stratified 60/20/20 split with seed 42 gives 11{,}543 training, 3{,}848 validation and 3{,}848 test players. The partition is written once to \texttt{results/splits.csv} and reused by every question. Stratified and ordinary random sampling were compared over 100 seeds (Table~\ref{tab:q1strat}, Figure~\ref{fig:q1strat}).
+
+\input{tables/q1_strat}
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\linewidth]{q1_stratified_vs_random.png}
+\caption{Validation-set class-share deviation for stratified and random sampling over 100 seeds.}\label{fig:q1strat}
+\end{figure}
+
+Table~\ref{tab:q1strat} and Figure~\ref{fig:q1strat} show a clear difference between the two splitting methods. With stratified sampling, class shares stay almost identical to the full dataset across all 100 seeds, with a largest deviation of at most 0.017 percentage points (pp). Under random sampling, the class shares move more and in the worst seeds the deviation reaches 1.56 pp in validation and 1.77 pp in test. In particular, goalkeepers, the smallest class, make up 11.08\% of the full data, but in a 20\% random validation split their share moved between 9.85\% and 12.45\%. For this reason, stratified splitting gives a cleaner and fairer partition for the classification task.
+
+However, both methods have limits and can fail in some cases. Random sampling fails most clearly when the dataset is small or when classes are very imbalanced. A split can leave a rare class with too few examples in the validation or test set, which makes per-class metrics and Macro-F1 unreliable. On the other hand, stratified sampling on the target label fails when rows are not independent. For example, if the dataset included consecutive years like 2022 and 2023 FIFA players, stratified splitting could put the same player in both training and test sets and leak information, so a group split would be the proper choice. Similarly, if the task was a time-based task such as predicting future market values from past seasons, both of the splitting methods would fail because they mix past and future data, so a time-based split is required. Also, standard stratification does not work directly on continuous targets like \texttt{value\_eur} or on rare classes that have fewer examples than the number of splits.
+
+\subsection{Leakage-safe preprocessing (Q1c)}
+All fitted steps live inside a scikit-learn \texttt{Pipeline}, so they are fitted on training rows only (or on the training folds inside cross-validation).
+
+\begin{table}[H]\centering\small
+\caption{Preprocessing by model family.}\label{tab:q1pre}
+\begin{tabular}{p{3.0cm}p{3.4cm}p{3.0cm}p{4.4cm}}
+\toprule
+Model family & Numeric (45) & Categorical (3) & Reason \\
+\midrule
+Logistic Regression, $k$-NN & median imputation, standardisation & one-hot, unseen $\to$ zeros & distance and penalty depend on feature scale \\
+Trees, RF, AdaBoost, GB & median imputation & one-hot, unseen $\to$ zeros & threshold splits are scale-invariant \\
+Gaussian NB & median imputation & with or without one-hot, chosen by CV in Q2 & per-class mean/variance is scale-invariant; a Gaussian density is a rough model of 0/1 dummies, so both representations are compared \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Goalkeepers' missing summary ratings are imputed with the training median (pace 69, shooting 54, passing 58, dribbling 64, defending 56, physic 66); no missing-indicator is added.
+
+\subsection{Controlled leakage demonstration (Q1d)}
+Three deliberately invalid procedures (L1--L3) were each compared with the valid pipeline using 5-fold CV on the training set (Table~\ref{tab:q1leak}, Figure~\ref{fig:q1leak}). These numbers are used only to illustrate the problem and never for model selection. For L3, the inflated CV score was also compared with the score of the same model on the untouched validation set (Table~\ref{tab:q1l3}).
+
+\input{tables/q1_leakage}
+\input{tables/q1_l3}
+\begin{figure}[H]\centering
+\includegraphics[width=0.65\linewidth]{q1_leakage_ablation.png}
+\caption{Change in CV Macro-F1 caused by each procedure.}\label{fig:q1leak}
+\end{figure}
+
+Table~\ref{tab:q1leak}, Table~\ref{tab:q1l3} and Figure~\ref{fig:q1leak} show why none of these three gains can be trusted.
+
+In L1, fitting the imputer and scaler on all rows changes CV Macro-F1 by at most 0.0005. The change is almost zero because our training set is already big enough with 11,543 rows, so its medians, means and standard deviations are almost identical to the full dataset. Still, L1 is wrong because it uses validation and test data during preprocessing, which can cause a real bias on smaller datasets.
+
+In L2, adding \texttt{club\_position} raises CV Macro-F1 by +0.0058 to +0.0134. This gain is fake because it already tells the player's starting position on the field, so the model uses this leakage instead of using player skills. The increase is not larger because 59.6\% of players are listed as \texttt{SUB} or \texttt{RES}.
+
+L3 gives the biggest fake jump: +0.0943 for the Decision Tree and +0.0230 for $k$-NN, making the weakest model look like the best one. Because oversampling happens before splitting, copies of the same players land in both training and validation folds, so the models memorize them. On the untouched validation set (Table~\ref{tab:q1l3}), this gain disappears (CV optimism is 0.0961 for the tree, 0.0322 for $k$-NN and 0.0058 for LogReg). When oversampling is done properly inside the training folds only, CV Macro-F1 actually drops by 0.0042 to 0.0291.
+
+\subsection{Audit table, protocol diagram and failure modes (Q1e)}
+The audit table is Table~\ref{tab:q1audit}; the experimental protocol is shown in Figure~\ref{fig:protocol} (Section~\ref{sec:methods}).
+
+Even when the code runs with no errors, several mistakes can still make the results invalid:
+\begin{itemize}
+  \item \textbf{Leakage before splitting:} Fitting preprocessing on all data like L1 is easy to miss because the score barely changes ($\le 0.0005$), yet it still uses validation and test data. Oversampling before splitting like L3 is even worse: copies of the same players land in both train and validation folds, making the Decision Tree's CV score 0.096 higher than its real validation score.
+  \item \textbf{Keeping columns that contain the answer:} Columns like per-position ratings or \texttt{club\_position} look like normal inputs and code can run without errors. However, they give away the label: picking the highest position rating alone matches the label for 79.4\% of players, so the model gets a high score without learning from player skills.
+  \item \textbf{Reusing the test set:} If we check test scores and then change the model, features or settings, the test set turns into a validation set and gives an optimistic and biased result. That is why we only touch the test set once in Q5e after everything is frozen.
+\end{itemize}

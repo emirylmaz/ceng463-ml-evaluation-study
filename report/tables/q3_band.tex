@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Validation error by market-value band (euros).}
+\label{tab:q3band}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+Value band & Model & Players & MAE & Mean residual \\
+\midrule
+<1M & Lasso (log1p) & 2{,}045 & 78{,}473 & -9{,}635 \\
+1-5M & Lasso (log1p) & 1{,}427 & 320{,}604 & -125{,}686 \\
+5-20M & Lasso (log1p) & 267 & 2{,}049{,}086 & 1{,}641{,}862 \\
+>20M & Lasso (log1p) & 101 & 9{,}003{,}805 & 3{,}868{,}296 \\
+<1M & RandomForest (log1p) & 2{,}045 & 17{,}091 & -1{,}283 \\
+1-5M & RandomForest (log1p) & 1{,}427 & 66{,}007 & 2{,}700 \\
+5-20M & RandomForest (log1p) & 267 & 534{,}278 & 13{,}418 \\
+>20M & RandomForest (log1p) & 101 & 5{,}204{,}849 & 4{,}115{,}183 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

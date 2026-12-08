@@ -1,0 +1,5 @@
+model,accuracy,macro_f1,roc_auc_ovr_macro,predict_time_s
+Dummy,0.3656,0.1339,0.5,0.0116
+LogReg,0.896,0.9078,0.9834,0.0101
+GaussianNB,0.7879,0.8249,0.9502,0.0122
+k-NN,0.8849,0.8991,0.9814,0.1723

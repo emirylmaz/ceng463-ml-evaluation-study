@@ -1,0 +1,23 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Regression models: 5-fold CV on the training set and validation results (errors in euros), sorted by CV MAE.}
+\label{tab:q3models}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Target & CV MAE & CV RMSE & CV $R^2$ & Val. MAE & Val. RMSE & Val. $R^2$ \\
+\midrule
+RandomForest & log1p & 198{,}692 & 1{,}455{,}229 & 0.962 & 207{,}678 & 2{,}186{,}910 & 0.922 \\
+RandomForest & raw & 203{,}226 & 1{,}555{,}359 & 0.957 & 183{,}812 & 1{,}811{,}394 & 0.947 \\
+Lasso & log1p & 579{,}385 & 2{,}310{,}113 & 0.908 & 540{,}226 & 3{,}371{,}658 & 0.815 \\
+Ridge & log1p & 580{,}091 & 2{,}366{,}678 & 0.903 & 540{,}487 & 3{,}427{,}368 & 0.809 \\
+OLS & log1p & 581{,}076 & 2{,}401{,}073 & 0.900 & 537{,}892 & 3{,}356{,}438 & 0.817 \\
+Lasso & raw & 2{,}047{,}592 & 5{,}374{,}052 & 0.509 & 2{,}023{,}150 & 5{,}713{,}699 & 0.469 \\
+Ridge & raw & 2{,}245{,}360 & 4{,}511{,}139 & 0.651 & 2{,}234{,}181 & 4{,}875{,}858 & 0.613 \\
+OLS & raw & 2{,}248{,}816 & 4{,}507{,}425 & 0.651 & 2{,}232{,}066 & 4{,}855{,}838 & 0.616 \\
+Dummy & raw & 3{,}242{,}155 & 7{,}674{,}128 & -0.000 & 3{,}137{,}337 & 7{,}837{,}579 & -0.000 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,9 @@
+band,model,players,MAE,mean_residual
+<1M,Lasso (log1p),2045,78473.0,-9635.0
+1-5M,Lasso (log1p),1427,320604.0,-125686.0
+5-20M,Lasso (log1p),267,2049086.0,1641862.0
+>20M,Lasso (log1p),101,9003805.0,3868296.0
+<1M,RandomForest (log1p),2045,17091.0,-1283.0
+1-5M,RandomForest (log1p),1427,66007.0,2700.0
+5-20M,RandomForest (log1p),267,534278.0,13418.0
+>20M,RandomForest (log1p),101,5204849.0,4115183.0

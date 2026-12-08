@@ -1,0 +1,40 @@
+\section{Final model-selection rationale and test-set evaluation (Q5)}
+
+\subsection{Candidates and cross-validation (Q5a)}
+Four finalized candidates with the hyperparameters selected in Q2 and Q4: Logistic Regression (C=100), $k$-NN ($k$=41, distance weights), Random Forest (300 trees, max\_features 0.3) and Gradient Boosting (200 estimators, learning rate 0.1, depth 3).
+
+\input{tables/q5_cv}
+\begin{figure}[H]\centering
+\includegraphics[width=0.6\linewidth]{q5_cv_folds.png}
+\caption{Per-fold CV Macro-F1 of the four candidates.}\label{fig:q5cv}
+\end{figure}
+
+\subsection{Multi-criteria selection (Q5d)}
+\input{tables/q5_sel_raw}
+\input{tables/q5_sel_norm}
+\input{tables/q5_oat}
+\input{tables/q5_rand}
+\begin{figure}[H]\centering
+\includegraphics[width=0.6\linewidth]{q5_sensitivity_performance_weight.png}
+\caption{Weighted score vs.\ the weight on predictive performance (other weights in their default proportions); dashed line: default weight 0.40.}\label{fig:q5sens}
+\end{figure}
+
+On 5-fold CV in Table~\ref{tab:q5cv}, Gradient Boosting at 0.9089, Logistic Regression at 0.9083 and Random Forest at 0.9076 are almost equal, while $k$-NN is lower at 0.8915. Since the Q5c bootstrap found no clear gap between the top two, performance barely separates the top three models on the raw scale and the other four criteria mostly decide among them. Using the weights justified in Section~\ref{sec:methods}, Logistic Regression comes first in Tables~\ref{tab:q5selraw} and~\ref{tab:q5selnorm} with a score of 0.814, well ahead of Gradient Boosting at 0.586, Random Forest at 0.513 and $k$-NN at 0.462. It is much faster than Gradient Boosting at 0.48 s vs.\ 36.91 s fit + predict time, easier to explain and simpler to build. $k$-NN is best on robustness and speed, yet min--max scaling turns its 0.017 lower CV score into a performance score of 0, which puts it last.
+
+The sensitivity tests show that this choice holds across most reasonable weights. In Table~\ref{tab:q5oat}, Logistic Regression wins 19 of the 20 weight changes and loses only to $k$-NN when the performance weight is zero. Across 5{,}000 random weightings in Table~\ref{tab:q5rand}, Logistic Regression wins 81.6\% and $k$-NN wins 18.2\%, while the tree models almost never win. Figure~\ref{fig:q5sens} shows the same pattern across performance weights from 0 to 1. $k$-NN wins only when the performance weight is 0.05 or lower, and Gradient Boosting passes Logistic Regression only above about 0.92, where almost all other criteria are ignored. So we freeze Logistic Regression as our final model before looking at the test set.
+
+\subsection{Frozen evaluation on the test set (Q5e)}
+Frozen before this step: the hyperparameters of the four candidates, the training data (training set only), and the selection rule (highest weighted score with the default weights). Each candidate was evaluated once on the 3{,}848 test players.
+
+\input{tables/q5_test}
+\input{tables/q5_testpc}
+\begin{figure}[H]\centering
+\includegraphics[width=0.4\linewidth]{q5_test_confusion_selected.png}
+\caption{Test-set confusion matrix of the selected model.}\label{fig:q5testcm}
+\end{figure}
+
+Our frozen selected model is Logistic Regression. On the 3{,}848 test players in Table~\ref{tab:q5test}, it gets 0.8927 Macro-F1, 0.8807 accuracy and 0.9807 ROC-AUC. Its per-class F1 scores in Table~\ref{tab:q5testpc} follow the same order as on validation, with 1.000 for GK, 0.936 for DEF, 0.839 for MID and 0.796 for FWD. In Figure~\ref{fig:q5testcm}, it gets all 427 goalkeepers right, and 457 of its 459 mistakes involve MID, mostly between MID and FWD.
+
+All four models score slightly lower on the test set than on validation. Gradient Boosting finishes first at 0.9069 Macro-F1 and 0.8981 accuracy, followed by Random Forest at 0.9032 and 0.8927, Logistic Regression at 0.8927 and 0.8807, and $k$-NN at 0.8860 and 0.8721. Logistic Regression drops by 0.015 from validation at 0.9078 and 0.016 from CV at 0.9083, while Gradient Boosting drops by only 0.002 from CV and Random Forest by 0.004. As a result, Gradient Boosting finishes 0.014 Macro-F1 ahead of Logistic Regression on the test set, which is larger than the 0.0006 CV gap and outside the Q5c bootstrap interval.
+
+We keep Logistic Regression as our final choice because changing models after seeing test scores would break the frozen protocol and make the test estimate biased. This wider gap also fits what we noted in Q5c, since the out-of-fold bootstrap did not include variation from a new split. Logistic Regression still gives 0.8927 test Macro-F1 with fast run time and clear coefficients, while Gradient Boosting does better on pure test score.

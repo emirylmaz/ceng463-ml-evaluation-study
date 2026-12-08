@@ -1,0 +1,6 @@
+feature_1,feature_2,pearson_r,ridge_coef_1,ridge_coef_2,lasso_coef_1,lasso_coef_2
+defending_standing_tackle,defending,0.978,-0.017,0.0594,-0.0,0.0088
+defending_standing_tackle,defending_sliding_tackle,0.978,-0.017,-0.0257,-0.0,-0.0108
+goalkeeping_diving,goalkeeping_reflexes,0.974,0.0009,0.0178,-0.0,0.0
+movement_sprint_speed,pace,0.972,0.0061,0.0028,0.0,0.0102
+skill_dribbling,dribbling,0.972,-0.0054,-0.003,-0.0,-0.0049

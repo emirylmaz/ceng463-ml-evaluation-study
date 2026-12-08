@@ -1,0 +1,13 @@
+param_model__n_neighbors,param_model__weights,mean_test_score,std_test_score,mean_train_score
+41,distance,0.8915,0.0036,1.0
+41,uniform,0.8912,0.0039,0.8963
+21,uniform,0.891,0.0073,0.9016
+21,distance,0.8906,0.0077,1.0
+81,distance,0.8897,0.0028,1.0
+81,uniform,0.8893,0.0025,0.8919
+11,distance,0.8878,0.0043,1.0
+11,uniform,0.8877,0.0043,0.9079
+5,distance,0.8813,0.0051,1.0
+5,uniform,0.8809,0.0056,0.9193
+1,uniform,0.851,0.0059,1.0
+1,distance,0.851,0.0059,1.0

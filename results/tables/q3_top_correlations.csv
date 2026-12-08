@@ -1,0 +1,11 @@
+feature_1,feature_2,pearson_r
+defending_standing_tackle,defending,0.978
+defending_standing_tackle,defending_sliding_tackle,0.978
+goalkeeping_diving,goalkeeping_reflexes,0.974
+movement_sprint_speed,pace,0.972
+skill_dribbling,dribbling,0.972
+goalkeeping_handling,goalkeeping_reflexes,0.972
+goalkeeping_diving,goalkeeping_handling,0.971
+goalkeeping_positioning,goalkeeping_reflexes,0.971
+goalkeeping_diving,goalkeeping_positioning,0.971
+goalkeeping_handling,goalkeeping_positioning,0.97

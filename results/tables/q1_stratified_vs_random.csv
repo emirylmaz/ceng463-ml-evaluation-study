@@ -1,0 +1,5 @@
+,train,train,val,val,test,test
+,mean,max,mean,max,mean,max
+method,,,,,,
+random,0.332,0.72,0.791,1.563,0.846,1.768
+stratified,0.003,0.003,0.015,0.017,0.014,0.017

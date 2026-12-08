@@ -1,0 +1,2 @@
+model_A,model_B,observed_diff,ci95_low,ci95_high,share_diff_gt_0,resamples,sampling_unit
+GradientBoosting,LogReg,0.0006,-0.0029,0.004,0.613,2000,player

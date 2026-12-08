@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Hyperparameters selected by 5-fold CV Macro-F1 (training set).}
+\label{tab:q2sel}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrr}
+\toprule
+Model & Selected setting & CV Macro-F1 & CV std \\
+\midrule
+LogReg & C=100.0, class\_weight=None & 0.9083 & 0.0025 \\
+GaussianNB & var\_smoothing=0.001, pre=numeric + one-hot & 0.8262 & 0.0077 \\
+k-NN & n\_neighbors=41, weights=distance & 0.8915 & 0.0036 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
